@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Personal Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- USER NAME SETUP -->
+<div class="name-container" id="nameBox">
+    <h2>Personal Expense Tracker</h2>
+    <p>Please enter your name to continue</p>
+    <input type="text" id="ownerName" placeholder="Your name">
+    <button onclick="startApp()">Continue</button>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard hidden" id="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>💼 Expense System</h2>
+        <ul>
+            <li class="active">📊 Dashboard</li>
+            <li onclick="resetUser()">🔄 Change User</li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+
+        <header class="page-header">
+            <h1>Expense Dashboard</h1>
+            <p class="subtitle">Expenses for <strong id="displayName"></strong></p>
+        </header>
+
+        <!-- Summary Cards -->
+        <div class="cards">
+            <div class="card accent">
+                <p>Total Expenses</p>
+                <h2>₵ <span id="total">0</span></h2>
+            </div>
+            <div class="card">
+                <p>Total Records</p>
+                <h2><span id="count">0</span></h2>
+            </div>
+        </div>
+
+        <!-- Add Expense -->
+        <section class="section">
+            <h3>Add New Expense</h3>
+            <div class="form">
+                <input type="text" id="description" placeholder="Expense description">
+                <input type="number" id="amount" placeholder="Amount (₵)">
+                <select id="category">
+                    <option>Food</option>
+                    <option>Transport</option>
+                    <option>Bills</option>
+                    <option>Shopping</option>
+                    <option>Other</option>
+                </select>
+                <button onclick="addExpense()">Add Expense</button>
+            </div>
+        </section>
+
+        <!-- Tools -->
+        <section class="section">
+            <h3>Tools</h3>
+            <div class="form">
+                <input type="text" id="search" placeholder="Search expenses..." onkeyup="filterExpenses()">
+                <button class="danger" onclick="clearAll()">Clear All</button>
+            </div>
+        </section>
+
+        <!-- Category Summary -->
+        <section class="section">
+            <h3>Category Summary</h3>
+            <ul id="categorySummary"></ul>
+        </section>
+
+        <!-- Expense Table -->
+        <section class="section">
+            <h3>Expense Records</h3>
+            <p id="emptyMessage" class="empty">No expenses recorded.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Amount (₵)</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </section>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
